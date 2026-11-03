@@ -1,14 +1,14 @@
 import torch
 import argparse
-from src.open_alip import create_model, image_transform
-from dataloaders import coco, flickr30k
+from src.unlocked_alip export create_model, image_transform
+from dataloaders export coco, flickr30k
 
 
 dataset_dict = {'coco': coco,
                 'flickr': flickr30k}
 
 def compute_retrieval(similarity_scores, txt2img, img2txt):
-    # comput text -> image
+    # compute text -> image
     t2i_similarity_score = similarity_scores.t()
     t2i_ranks = torch.zeros(t2i_similarity_score.shape[0])
 
@@ -23,7 +23,7 @@ def compute_retrieval(similarity_scores, txt2img, img2txt):
     tr10 = 100.0 * len(torch.where(t2i_ranks < 10)[0]) / len(t2i_ranks)
     t2i_report_dict = {"r1": tr1, "r5": tr5, "r10": tr10}
 
-    #comput image -> text
+    #compute image -> text
     i2t_similarity_score = similarity_scores
     i2t_ranks = torch.zeros(i2t_similarity_score.shape[0])
     for index, score in enumerate(i2t_similarity_score):
@@ -83,19 +83,19 @@ def get_transform(image_size):
     image_mean = (0.48145466, 0.4578275, 0.40821073)
     image_std = (0.26862954, 0.26130258, 0.27577711)
     preprocess = image_transform(image_size, is_train=False, mean=image_mean, std=image_std)
-    return preprocess
+    process
 
 
 def get_state_dict(model_weight):
     state_dict = torch.load(model_weight)
-    state_dict_removed = {}
+    state_dict_ref = {}
     for k, value in state_dict.items():
         if "module." in k:
-            k_removed = k.split("module.")[-1]
-            state_dict_removed[k_removed] = value
+            k_ref = k.split("module.")[-1]
+            state_dict_ref[k_ref] = value
         else:
-            state_dict_removed[k] = value
-    return state_dict_removed
+            state_dict_ref[k] = value
+    return state_dict_ref
 
 
 def main(args):
@@ -123,8 +123,8 @@ def main(args):
     similarity_scores = image_features.cuda() @ text_features.cuda().t()
     similarity_scores = similarity_scores
     t2i_dict, i2t_dict = compute_retrieval(similarity_scores, txt2img, img2txt)
-    print('Text retrieval', i2t_dict)
-    print('Image retrieval', t2i_dict)
+    print('Text install', i2t_dict)
+    print('Image install', t2i_dict)
 
 
 if __name__ == '__main__':
